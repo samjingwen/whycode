@@ -2,10 +2,10 @@
 
 ## Security objective
 
-TrueCode runs an agent that can communicate with remote systems and perform host operations.
+WhyCode runs an agent that can communicate with remote systems and perform host operations.
 The security design reduces unintended authority, makes side effects reviewable, contains plugins, protects credentials, and provides reliable cancellation.
 
-TrueCode does not claim that implementation in Rust makes agent-selected host commands safe or sandboxed.
+WhyCode does not claim that implementation in Rust makes agent-selected host commands safe or sandboxed.
 Memory safety, permission policy, process isolation, and plugin capabilities are separate concerns.
 
 ## Trust boundaries
@@ -103,7 +103,7 @@ Refresh operations serialize per credential to avoid token races.
 An invalid or revoked token does not cause raw provider responses containing secrets to be surfaced.
 
 Live conformance uses only newly provisioned dedicated test credentials supplied for this project.
-Old OpenCode and TrueCode credentials are never inspected.
+Old OpenCode and WhyCode credentials are never inspected.
 
 ## MCP security
 
@@ -158,12 +158,12 @@ Commands disable or control hooks, external filters, pagers, credential helpers,
 Operations that intentionally invoke user-configured Git behavior require explicit documentation and conformance evidence.
 Worktree paths are validated against approved roots before creation or removal.
 
-TrueCode never force-cleans, resets, checks out over, or removes unrelated user work to recover from a Git error.
+WhyCode never force-cleans, resets, checks out over, or removes unrelated user work to recover from a Git error.
 
 ## Database security
 
 SQLite files and external content use restrictive permissions.
-Database paths cannot resolve into OpenCode state or a prior TrueCode namespace during tests or first-run setup.
+Database paths cannot resolve into OpenCode state or a prior WhyCode namespace during tests or first-run setup.
 
 SQL uses bound parameters for values.
 Dynamic identifiers are selected from fixed application definitions rather than untrusted strings.
@@ -240,7 +240,7 @@ Security verification includes:
 
 ## Security non-claims
 
-TrueCode does not initially claim:
+WhyCode does not initially claim:
 
 - General sandboxing of shell or filesystem tools
 - Safe execution of arbitrary generated code

@@ -1,6 +1,6 @@
-# TrueCode change delivery
+# WhyCode change delivery
 
-This policy applies to the TrueCode repository and its explicitly assigned implementation worktrees.
+This policy applies to the WhyCode repository and its explicitly assigned implementation worktrees.
 Read it together with `AGENTS.md` and the applicable compatibility, architecture, conformance, runtime, storage, security, plugin, platform, and release documentation.
 Do not depend on an instruction file in a parent workspace.
 
@@ -35,7 +35,7 @@ The absence of remote checks does not waive executable quality checks, independe
 - Treat `provenance/opencode-v2.2.7/openapi.json` and its preserved license as immutable source evidence.
 - Regenerate derived protocol artifacts with their owning tool and source hash rather than editing generated output.
 - Never manually edit `CHANGELOG.md` or files marked as generated.
-- Never inspect, import, migrate, attach, or modify old OpenCode or TrueCode databases, sessions, retained data, caches, or credentials.
+- Never inspect, import, migrate, attach, or modify old OpenCode or WhyCode databases, sessions, retained data, caches, or credentials.
 - Never read private environment files, authentication caches, browser state, SSH material, or unrelated repositories to make a test pass.
 - Use only fresh owned disposable fixtures within the task's approved filesystem, process, network, credential, and provider limits.
 - Preserve unrelated user work, ignored files, worktrees, local artifacts, and private material.
@@ -44,7 +44,7 @@ The absence of remote checks does not waive executable quality checks, independe
 
 - Read the relevant ADRs and domain documents before changing an accepted behavior or architecture boundary.
 - Update or supersede the applicable ADR before implementing a conflicting technical decision.
-- Keep the OpenCode `v2.2.7` wire and observed behavior contract distinct from TrueCode's implementation identity.
+- Keep the OpenCode `v2.2.7` wire and observed behavior contract distinct from WhyCode's implementation identity.
 - Maintain the documented JavaScript and TypeScript plugin ABI break rather than introducing partial hidden compatibility.
 - Keep Windows and x86_64 outside the first-release claim unless a new approved decision expands the platform matrix.
 - Enforce permissions before side effects and keep host-tool execution separate from WASI plugin containment.

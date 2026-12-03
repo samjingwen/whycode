@@ -6,13 +6,13 @@
 ## Context
 
 GitHub-hosted CI is too slow for the intended development loop.
-TrueCode still requires executable verification, independent review, protected merging, and native platform evidence.
+WhyCode still requires executable verification, independent review, protected merging, and native platform evidence.
 
 Platform-sensitive PTY, process, filesystem, service, and credential behavior cannot be proven by a generic hosted build alone.
 
 ## Decision
 
-TrueCode does not use GitHub-hosted CI.
+WhyCode does not use GitHub-hosted CI.
 GitHub remains the source-review and protected-merge boundary.
 
 Every change uses a dedicated Worktrunk worktree after repository bootstrap.

@@ -2,8 +2,8 @@
 
 ## Decision
 
-TrueCode plugins are Rust-first components using the WebAssembly component model and WASI interfaces hosted by Wasmtime.
-TrueCode does not load or emulate OpenCode JavaScript or TypeScript plugin ABIs.
+WhyCode plugins are Rust-first components using the WebAssembly component model and WASI interfaces hosted by Wasmtime.
+WhyCode does not load or emulate OpenCode JavaScript or TypeScript plugin ABIs.
 
 This is an intentional compatibility break recorded in [COMPATIBILITY.md](COMPATIBILITY.md) and [ADR 0004](adr/0004-rust-wasi-plugins.md).
 
@@ -48,7 +48,7 @@ Each plugin includes a manifest containing:
 
 - Plugin name and semantic version
 - Component digest
-- Required TrueCode plugin-interface range
+- Required WhyCode plugin-interface range
 - Exported contributions
 - Requested capabilities
 - Configuration schema
@@ -163,7 +163,7 @@ They never receive a dump of the service credential store.
 
 ## Rust SDK
 
-`truecode-plugins-sdk` will provide:
+`whycode-plugins-sdk` will provide:
 
 - Generated WIT bindings
 - Safe Rust traits and types over component exports
@@ -182,16 +182,16 @@ The first release supports local installation from an explicitly selected compon
 Remote registries, automatic updates, and trust catalogs require separate decisions.
 
 Installed metadata records source, digest, install time, interface version, and grant state.
-TrueCode never executes a changed component under grants bound to an older digest.
+WhyCode never executes a changed component under grants bound to an older digest.
 
 Signing may supplement digest identity in a later release, but a signature does not grant capabilities automatically.
 
 ## Unsupported OpenCode plugins
 
-When configuration references an OpenCode JavaScript or TypeScript plugin, TrueCode returns or records an explicit unsupported-plugin compatibility error.
+When configuration references an OpenCode JavaScript or TypeScript plugin, WhyCode returns or records an explicit unsupported-plugin compatibility error.
 It must not silently ignore the plugin if doing so would make behavior appear complete.
 
-The error identifies the unsupported ABI category and points to the TrueCode Rust and WASI plugin documentation.
+The error identifies the unsupported ABI category and points to the WhyCode Rust and WASI plugin documentation.
 It does not execute package managers, resolve JavaScript dependencies, or evaluate plugin code.
 
 ## Conformance

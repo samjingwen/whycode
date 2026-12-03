@@ -2,7 +2,7 @@
 
 ## Goals
 
-TrueCode will implement the frozen OpenCode server and functional runtime contract as a native Rust service.
+WhyCode will implement the frozen OpenCode server and functional runtime contract as a native Rust service.
 The architecture prioritizes behavioral fidelity, explicit state ownership, bounded resource use, crash recovery, and platform-correct process behavior.
 
 The internal design may differ from OpenCode when the external behavior remains compatible.
@@ -10,7 +10,7 @@ Compatibility-sensitive choices must be established through differential tests r
 
 ## Process model
 
-The first release uses one `truecode` service process per configured runtime namespace.
+The first release uses one `whycode` service process per configured runtime namespace.
 The process owns HTTP listeners, runtime coordination, SQLite access, provider connections, MCP peers, subprocesses, PTYs, and plugin instances.
 
 Long-running resources have an explicit owner and cancellation path.
@@ -23,18 +23,18 @@ Graceful shutdown stops admission, cancels or drains work according to the obser
 
 | Crate | Responsibility |
 | --- | --- |
-| `truecode-protocol` | Generated wire DTOs, schema metadata, route manifest, event envelopes, and protocol compatibility version. |
-| `truecode-server` | Axum routes, Tower middleware, authentication, pairing, limits, SSE, WebSockets, content negotiation, and graceful shutdown. |
-| `truecode-runtime` | Durable session state machines, agent loop, tool orchestration, permission and form waits, cancellation, recovery, compaction, and event ordering. |
-| `truecode-storage` | Fresh SQLite schema, migrations, repositories, transactions, recovery queries, and storage diagnostics. |
-| `truecode-providers` | Provider clients, model discovery, credential selection, OAuth, request translation, and streaming normalization. |
-| `truecode-tools` | Permission-aware filesystem, editing, search, shell, process, Git, and worktree tools. |
-| `truecode-terminal` | Normal PTYs, persistent PTYs, process groups, signals, resize, attach, detach, and cleanup. |
-| `truecode-mcp` | MCP transports, authentication, lifecycle, resources, prompts, tools, and error normalization. |
-| `truecode-plugins-host` | Wasmtime component host, capability enforcement, resource limits, version negotiation, and plugin lifecycle. |
-| `truecode-plugins-sdk` | Rust SDK, WIT bindings, manifest types, test host, and plugin authoring support. |
-| `truecode-service-cli` | `truecode` binary, daemon lifecycle, configuration locations, status, diagnostics, implementation identity, and local administration. |
-| `truecode-conformance` | Reference and candidate launchers, deterministic fixtures, transcript capture, canonicalization, comparison, and reports. |
+| `whycode-protocol` | Generated wire DTOs, schema metadata, route manifest, event envelopes, and protocol compatibility version. |
+| `whycode-server` | Axum routes, Tower middleware, authentication, pairing, limits, SSE, WebSockets, content negotiation, and graceful shutdown. |
+| `whycode-runtime` | Durable session state machines, agent loop, tool orchestration, permission and form waits, cancellation, recovery, compaction, and event ordering. |
+| `whycode-storage` | Fresh SQLite schema, migrations, repositories, transactions, recovery queries, and storage diagnostics. |
+| `whycode-providers` | Provider clients, model discovery, credential selection, OAuth, request translation, and streaming normalization. |
+| `whycode-tools` | Permission-aware filesystem, editing, search, shell, process, Git, and worktree tools. |
+| `whycode-terminal` | Normal PTYs, persistent PTYs, process groups, signals, resize, attach, detach, and cleanup. |
+| `whycode-mcp` | MCP transports, authentication, lifecycle, resources, prompts, tools, and error normalization. |
+| `whycode-plugins-host` | Wasmtime component host, capability enforcement, resource limits, version negotiation, and plugin lifecycle. |
+| `whycode-plugins-sdk` | Rust SDK, WIT bindings, manifest types, test host, and plugin authoring support. |
+| `whycode-service-cli` | `whycode` binary, daemon lifecycle, configuration locations, status, diagnostics, implementation identity, and local administration. |
+| `whycode-conformance` | Reference and candidate launchers, deterministic fixtures, transcript capture, canonicalization, comparison, and reports. |
 
 Crate names describe boundaries rather than requiring one package per concept from the first commit.
 Splitting or combining crates requires preserving the dependency rules below.
@@ -55,7 +55,7 @@ plugins-sdk -> protocol-compatible WIT types
 conformance -> launched binaries and public protocol only
 ```
 
-`truecode-protocol` must not depend on server, runtime, or storage implementation crates.
+`whycode-protocol` must not depend on server, runtime, or storage implementation crates.
 Provider, MCP, tool, terminal, and plugin adapters must not call HTTP handlers directly.
 The conformance harness must prefer public process and network boundaries so it does not pass by sharing implementation internals.
 
@@ -106,7 +106,7 @@ WebSocket tasks must coordinate reader, writer, heartbeat, shutdown, and peer cl
 ## Storage boundary
 
 SQLite is the source of truth for durable runtime state.
-The first schema is native to TrueCode and does not attempt to match OpenCode's physical schema.
+The first schema is native to WhyCode and does not attempt to match OpenCode's physical schema.
 Repositories expose domain operations rather than raw SQL to HTTP handlers.
 
 Write transactions remain short and do not include provider calls, process waits, MCP requests, or plugin execution.
@@ -149,7 +149,7 @@ MCP resource, prompt, and tool results pass through size and schema limits befor
 
 Plugins run as WASI components under Wasmtime.
 The host grants named capabilities and does not ambiently expose the host filesystem, environment, network, clocks, randomness, or subprocess execution.
-Any granted host function remains subject to TrueCode permissions and resource limits.
+Any granted host function remains subject to WhyCode permissions and resource limits.
 
 The plugin component interface is independent from OpenCode's JavaScript and TypeScript ABI.
 
@@ -167,7 +167,7 @@ Structured logs include request, session, run, tool, provider, MCP, PTY, and plu
 Logs exclude prompts, file contents, credentials, authorization headers, OAuth tokens, and raw provider bodies by default.
 
 Metrics must cover queue saturation, active streams, subprocesses, PTYs, MCP connections, plugin instances, SQLite latency, event lag, cancellations, and shutdown duration.
-Diagnostics expose TrueCode's own implementation version and the frozen protocol target separately.
+Diagnostics expose WhyCode's own implementation version and the frozen protocol target separately.
 
 ## Dependency acceptance
 

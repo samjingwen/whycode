@@ -2,7 +2,7 @@
 
 ## Project status
 
-TrueCode is pre-release and does not yet provide a production runtime.
+WhyCode is pre-release and does not yet provide a production runtime.
 No version is currently supported for production security updates.
 
 ## Reporting a vulnerability
@@ -19,7 +19,7 @@ Include:
 - Relevant logs with secrets removed
 - Any known mitigations
 
-Do not include real provider tokens, OAuth credentials, private repository contents, or historical OpenCode or TrueCode data.
+Do not include real provider tokens, OAuth credentials, private repository contents, or historical OpenCode or WhyCode data.
 
 ## Scope
 

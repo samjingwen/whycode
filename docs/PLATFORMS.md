@@ -2,7 +2,7 @@
 
 ## First-release matrix
 
-TrueCode's first compatibility release targets 64-bit ARM on macOS and Linux.
+WhyCode's first compatibility release targets 64-bit ARM on macOS and Linux.
 ARM64 and AArch64 refer to the same processor architecture, but each operating system and libc requires a separate artifact and native verification.
 
 | Platform | Rust target | Support intent |
@@ -21,7 +21,7 @@ Release verification runs through documented local commands on native target sys
 
 Each native report records:
 
-- TrueCode commit and build profile
+- WhyCode commit and build profile
 - Rust toolchain and target triple
 - Operating-system and kernel version
 - CPU architecture
@@ -66,7 +66,7 @@ No platform silently falls back to plaintext secret storage.
 
 ### Paths and locations
 
-TrueCode uses its own namespace and never falls back to OpenCode state directories.
+WhyCode uses its own namespace and never falls back to OpenCode state directories.
 Configuration, data, cache, runtime, sockets, logs, and credentials have platform-aware defaults plus explicit test overrides.
 
 Exact location precedence must be characterized against the frozen API and documented before implementation.
@@ -84,13 +84,13 @@ Shell tools must preserve the frozen behavior without assuming Bash is the login
 
 ## Artifact policy
 
-Artifacts are named with the TrueCode version, target triple, and source commit association.
-They report TrueCode's implementation version separately from OpenCode `v2.2.7` protocol compatibility.
+Artifacts are named with the WhyCode version, target triple, and source commit association.
+They report WhyCode's implementation version separately from OpenCode `v2.2.7` protocol compatibility.
 
 Release artifacts are built from a clean merged `master` revision.
 Each artifact receives a SHA-256 digest and a manifest containing source commit, toolchain, target, and build command.
 
-TrueCode does not reuse OpenCode artifact names and does not install an `opencode` executable.
+WhyCode does not reuse OpenCode artifact names and does not install an `opencode` executable.
 
 ## Unsupported platform behavior
 

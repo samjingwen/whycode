@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The TrueCode runtime coordinates durable sessions, provider streams, tools, permissions, forms, MCP calls, PTYs, compaction, and client events.
+The WhyCode runtime coordinates durable sessions, provider streams, tools, permissions, forms, MCP calls, PTYs, compaction, and client events.
 Its internal model is explicit so cancellation, restart, and concurrent requests produce explainable outcomes.
 
 The state names in this document are implementation concepts.
@@ -38,7 +38,7 @@ They outlive one HTTP request and can be resolved, rejected, cancelled, expired,
 ### Runtime resource
 
 Processes, PTYs, MCP connections, provider streams, and plugin instances are live resources with durable references only where the public contract requires them.
-Persisted metadata must never be treated as proof that a host resource still exists or is owned by TrueCode.
+Persisted metadata must never be treated as proof that a host resource still exists or is owned by WhyCode.
 
 ## Logical run states
 
@@ -72,7 +72,7 @@ It does not require all external work to run while holding a mutex or database t
 Long work records durable intent, releases storage locks, and later applies a completion transition if the run still owns that work.
 
 Idempotency behavior is characterized per endpoint.
-Where the reference API provides no idempotency key, TrueCode must still prevent duplicated internal completion after reconnect or retry.
+Where the reference API provides no idempotency key, WhyCode must still prevent duplicated internal completion after reconnect or retry.
 
 ## Durable transition and event ordering
 
@@ -88,7 +88,7 @@ The intended sequence is:
 5. Advance subscriber cursors or acknowledgements where the protocol provides them.
 
 The reference contract decides whether ordering is global, per session, per connection, or a combination.
-TrueCode must not impose a weaker order than clients observe from the frozen release.
+WhyCode must not impose a weaker order than clients observe from the frozen release.
 
 Live delivery may coalesce internal provider deltas only if response and event transcripts remain compatible.
 No event may be published for a rolled-back transition.
