@@ -1,4 +1,84 @@
-# Storage
+# Durable Storage Specification
+
+## Purpose
+
+Defines fresh SQLite ownership, bounded access, identifiers, transactions, migrations, event ordering, content retention, backup, recovery, and storage testing.
+
+## Requirements
+
+### Requirement: Fresh native SQLite state
+WhyCode SHALL own one fresh SQLite database per runtime namespace with a schema native to WhyCode and SHALL NOT open, inspect, import, attach, migrate, or modify historical OpenCode or prior experimental databases.
+
+#### Scenario: A namespace initializes
+- **WHEN** WhyCode starts with no current database
+- **THEN** it SHALL create an empty accepted WhyCode schema without discovering historical state
+
+### Requirement: Bounded database access
+SQLite work SHALL execute through bounded admission and SHALL NOT block asynchronous executor threads with unbounded database operations.
+
+#### Scenario: Database capacity is saturated
+- **WHEN** the configured database work capacity is exhausted
+- **THEN** new work SHALL wait within a documented bound or fail with a typed overload result
+
+### Requirement: Explicit identifiers and ordering
+Durable entities and events SHALL use stable unique identifiers and transactionally allocated ordering values where observable order matters.
+
+#### Scenario: Events are committed
+- **WHEN** one transaction records multiple visible events
+- **THEN** their durable sequence SHALL define the replay and publication order
+
+### Requirement: Short transactional boundaries
+Transactions SHALL contain durable validation, state changes, ownership records, invariants, and outbox events and SHALL NOT remain open across provider, MCP, plugin, process, PTY, or extended filesystem waits.
+
+#### Scenario: External work is required
+- **WHEN** a mutation needs an external side effect
+- **THEN** the transaction SHALL record intent and commit before the external wait begins
+
+### Requirement: Commit-aware completion
+The storage boundary SHALL distinguish confirmed commit, confirmed rollback, cancellation before handoff, and indeterminate commit acknowledgement.
+
+#### Scenario: Commit acknowledgement is lost
+- **WHEN** the caller cannot determine whether SQLite committed
+- **THEN** WhyCode SHALL report an indeterminate result and reconcile from durable state
+
+### Requirement: Append-only migrations
+After baseline acceptance, every schema change SHALL use a new ordered migration, and an applied migration SHALL NOT be edited or replaced by destructive reset behavior.
+
+#### Scenario: Migration fails
+- **WHEN** a pending migration cannot complete
+- **THEN** startup SHALL fail without claiming readiness or deleting retained state
+
+### Requirement: Ordered event outbox
+The durable event record and its sequence SHALL commit in the same transaction as the represented state transition.
+
+#### Scenario: A subscriber reconnects
+- **WHEN** replay is supported from a durable cursor
+- **THEN** WhyCode SHALL replay retained committed events in sequence and SHALL NOT invent events for rolled-back work
+
+### Requirement: Bounded content retention
+Provider, process, PTY, tool, MCP, and plugin output SHALL have explicit storage and retention bounds with documented truncation or external-reference behavior.
+
+#### Scenario: Content exceeds its budget
+- **WHEN** retained output crosses the accepted threshold
+- **THEN** WhyCode SHALL apply the documented bounded behavior and preserve length and integrity metadata where required
+
+### Requirement: Safe backup and recovery
+Backup SHALL use SQLite-supported online mechanisms, corruption SHALL preserve evidence, and automatic destructive repair SHALL be prohibited.
+
+#### Scenario: Corruption is detected
+- **WHEN** integrity checking finds corrupt state
+- **THEN** WhyCode SHALL report a clear failure and wait for an explicitly authorized recovery procedure
+
+### Requirement: Storage verification
+Storage tests SHALL cover fresh creation, constraints, rollbacks, event ordering, cancellation boundaries, migration failure, corruption, backup consistency, busy handling, concurrency, and crash recovery.
+
+#### Scenario: The storage baseline is accepted
+- **WHEN** maintainers approve the initial schema and storage behavior
+- **THEN** the representative integration and fault scenarios SHALL pass through real SQLite boundaries
+
+## Migrated Detail
+
+The following detail was migrated from `docs/STORAGE.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## Scope
 

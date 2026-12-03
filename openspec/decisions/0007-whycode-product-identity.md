@@ -29,5 +29,5 @@ The rename is a clean break.
 No earlier project namespace, state, session, database, cache, retained content, or credential is migrated into WhyCode.
 WhyCode remains visibly independent from OpenCode and does not present itself as the official OpenCode implementation.
 
-The new identity adds a product narrative but does not authorize runtime implementation before the documentation baseline and conformance harness are approved.
+The new identity adds a product narrative but does not authorize runtime implementation before the OpenSpec baseline and conformance harness are approved.
 It also does not expand plugin ABI compatibility, client ownership, platform support, provider access, or historical-state migration.

@@ -1,4 +1,70 @@
-# Architecture
+# Service Architecture Specification
+
+## Purpose
+
+Defines the planned Rust service boundaries, dependency direction, ownership model, bounded asynchronous execution, and observable service behavior.
+
+## Requirements
+
+### Requirement: Native Rust service architecture
+WhyCode SHALL implement the frozen OpenCode server and functional runtime contract as a stable-Rust service with explicit ownership, bounded resources, recoverable state, and platform-correct process behavior.
+
+#### Scenario: Architecture work is proposed
+- **WHEN** a change introduces a service or runtime component
+- **THEN** it SHALL preserve the documented ownership, cancellation, durability, and compatibility boundaries
+
+### Requirement: Axum and Tower HTTP boundary
+The HTTP service SHALL use Axum and Tower for routing, middleware, limits, streaming, and graceful shutdown unless a superseding accepted decision changes the stack.
+
+#### Scenario: HTTP behavior is implemented
+- **WHEN** a route, stream, listener, or middleware policy is added
+- **THEN** WhyCode SHALL own its admission, cancellation, error mapping, and shutdown behavior through the accepted HTTP boundary
+
+### Requirement: Generated protocol isolation
+The protocol crate SHALL own generated wire DTOs and route metadata and SHALL NOT depend on server, runtime, storage, provider, tool, terminal, MCP, or plugin implementation crates.
+
+#### Scenario: Implementation code needs a wire type
+- **WHEN** a service component consumes a protocol type
+- **THEN** dependency direction SHALL point from the implementation component toward the protocol crate
+
+### Requirement: Durable state-machine runtime
+Sessions and agent execution SHALL be explicit durable state machines, and externally visible transitions SHALL commit transactionally before their events are published.
+
+#### Scenario: A visible transition occurs
+- **WHEN** runtime state changes in a way clients can observe
+- **THEN** the durable transition and event record SHALL commit before live publication
+
+### Requirement: Bounded asynchronous ownership
+Queues, streams, retries, output, subprocesses, PTYs, MCP calls, plugin calls, caches, and background tasks SHALL be bounded, cancellable, and owned by explicit lifetimes.
+
+#### Scenario: Capacity is exhausted
+- **WHEN** an owned asynchronous resource reaches its configured bound
+- **THEN** WhyCode SHALL apply documented backpressure, rejection, truncation, or cancellation behavior without unbounded growth
+
+### Requirement: Normalized provider boundary
+Provider-specific protocols SHALL remain behind a normalized streaming interface that preserves provider identity, model identity, usage, finish reasons, errors, retries, and cancellation semantics.
+
+#### Scenario: A provider emits a stream event
+- **WHEN** the provider adapter receives provider-specific data
+- **THEN** it SHALL translate the event through the normalized interface without leaking incompatible provider protocol into the runtime core
+
+### Requirement: Permission-aware tool boundary
+Tool side effects SHALL pass through validation and permission enforcement before execution begins.
+
+#### Scenario: An agent selects a host tool
+- **WHEN** the requested operation requires permission
+- **THEN** WhyCode SHALL resolve that permission before starting the side effect
+
+### Requirement: Platform-isolated native boundaries
+PTY, process-group, signal, filesystem, credential, and service-lifecycle differences SHALL be isolated behind platform modules with native verification.
+
+#### Scenario: Platform-sensitive behavior changes
+- **WHEN** a change affects native process or filesystem semantics
+- **THEN** the supported platform modules and native tests SHALL be updated together
+
+## Migrated Detail
+
+The following detail was migrated from `docs/ARCHITECTURE.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## Goals
 

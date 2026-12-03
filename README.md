@@ -18,9 +18,9 @@ It names the transition this harness is built for: agents do more of the coding,
 
 ## Status
 
-WhyCode is in its documentation and conformance-foundation milestone.
+WhyCode is in its OpenSpec and conformance-foundation milestone.
 No Rust runtime implementation exists yet.
-The protocol inventory, behavioral test strategy, security boundaries, and architectural decisions must be reviewed before implementation begins.
+The authoritative product and engineering requirements live under `openspec/specs/` and must be reviewed before implementation begins.
 
 ## Frozen compatibility target
 
@@ -76,23 +76,19 @@ The project describes its goal as full server and functional runtime parity, not
 
 ## Repository guide
 
-- [provenance](provenance/) records the frozen reference provenance.
-- [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) defines parity and compatibility breaks.
-- [docs/API_INVENTORY.md](docs/API_INVENTORY.md) inventories the frozen HTTP contract.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) defines the planned Rust workspace and dependency boundaries.
-- [docs/CONFORMANCE.md](docs/CONFORMANCE.md) defines differential testing and acceptance evidence.
-- [docs/RUNTIME.md](docs/RUNTIME.md) defines runtime state and event semantics.
-- [docs/STORAGE.md](docs/STORAGE.md) defines the fresh SQLite design constraints.
-- [docs/SECURITY.md](docs/SECURITY.md) defines trust boundaries and non-claims.
-- [docs/PLUGINS.md](docs/PLUGINS.md) defines the Rust and WASI plugin model.
-- [docs/PLATFORMS.md](docs/PLATFORMS.md) defines the supported release matrix.
-- [docs/ROADMAP.md](docs/ROADMAP.md) defines delivery milestones and exit criteria.
-- [docs/adr](docs/adr) contains accepted architecture decisions.
+- [OpenSpec](openspec/) contains the authoritative requirements, accepted decisions, and migration record.
+- [Capability specifications](openspec/specs/) define the current compatibility, architecture, runtime, storage, security, plugin, platform, and delivery requirements.
+- [Decision records](openspec/decisions/) preserve the rationale for accepted architectural and product choices.
+- [Migration record](openspec/MIGRATION.md) maps every retired `docs/` source into its authoritative OpenSpec destination.
+- [Provenance](provenance/) records the frozen reference source, release artifacts, hashes, and freeze policy.
+- [Security policy](SECURITY.md) explains how to report vulnerabilities without exposing sensitive data.
+- [Change delivery policy](.opencode/instructions/change-delivery.md) defines local verification, independent review, protected merge, and safe synchronization.
 
 ## Verification and delivery
 
 GitHub-hosted CI is intentionally disabled.
 Changes must be verified locally against the exact proposed commit, independently reviewed, and merged through the protected `master` branch.
+The OpenSpec baseline checks run with `openspec validate --all --strict` and `python3 scripts/verify-openspec.py`.
 Native release verification is required on macOS ARM64 and Linux AArch64 before making platform claims.
 
 ## License

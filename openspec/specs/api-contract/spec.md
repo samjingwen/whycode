@@ -1,4 +1,43 @@
-# Frozen API inventory
+# API Contract Specification
+
+## Purpose
+
+Defines the immutable OpenCode protocol evidence, reproducible inventory, generated protocol ownership, and limits of schema-only evidence.
+
+## Requirements
+
+### Requirement: Frozen OpenAPI evidence
+WhyCode SHALL treat `provenance/opencode-v2.2.7/openapi.json` as immutable generated source evidence for OpenCode `v2.2.7` at commit `fedc6f208aa2bd54c1019227214568083f6380ad`.
+
+#### Scenario: Protocol evidence is checked
+- **WHEN** maintainers verify the frozen protocol source
+- **THEN** its SHA-256 SHALL equal `a2c9b373ac1e5bb0c8658cb4a9dc5db465e750c3c9e92a7234db65621a71bcd8`
+- **AND** the document SHALL contain 139 paths, 170 HTTP operations, and 497 component schemas
+
+### Requirement: Reproducible contract inventory
+The repository SHALL derive operation and schema counts from the frozen OpenAPI document with a reproducible command rather than manually maintained totals.
+
+#### Scenario: Inventory is regenerated
+- **WHEN** the inventory check runs against the frozen document
+- **THEN** it SHALL reproduce the accepted counts without modifying the source evidence
+
+### Requirement: Generated protocol ownership
+Wire DTOs, schema metadata, route manifests, event envelopes, and protocol compatibility metadata SHALL be generated into the protocol boundary by their owning tools.
+
+#### Scenario: Derived protocol artifacts change
+- **WHEN** a derived protocol artifact requires an update
+- **THEN** maintainers SHALL regenerate it from the frozen source and SHALL NOT edit generated output manually
+
+### Requirement: Schema evidence is insufficient alone
+OpenAPI route presence and schema shape SHALL NOT be treated as proof of behavioral, streaming, lifecycle, error, cancellation, recovery, provider, tool, PTY, MCP, or client compatibility.
+
+#### Scenario: A route exists in the schema
+- **WHEN** WhyCode implements a frozen OpenAPI operation
+- **THEN** acceptance SHALL also require the applicable observed-behavior and differential-conformance evidence
+
+## Migrated Detail
+
+The following detail was migrated from `docs/API_INVENTORY.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## Source
 

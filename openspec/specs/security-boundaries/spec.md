@@ -1,4 +1,91 @@
-# Security architecture
+# Security Boundaries Specification
+
+## Purpose
+
+Defines trust boundaries, authorization layers, filesystem and process safety, provider and MCP security, plugin containment, resource limits, observability, supply-chain controls, and explicit non-claims.
+
+## Requirements
+
+### Requirement: Separate authority layers
+API authentication, agent permissions, plugin capabilities, generated-code isolation, operating-system authority, and host execution SHALL remain separate security decisions.
+
+#### Scenario: An API client is authenticated
+- **WHEN** the client requests a permission-mediated side effect
+- **THEN** authentication alone SHALL NOT authorize the operation
+
+### Requirement: Untrusted external inputs
+Client input, repository files, provider responses, MCP peers, plugins, tool output, PTY traffic, process output, and downloaded artifacts SHALL be treated as untrusted.
+
+#### Scenario: Untrusted data crosses a boundary
+- **WHEN** an external value can affect protected state or authority
+- **THEN** the owning boundary SHALL validate and bound it first
+
+### Requirement: Filesystem boundary safety
+Filesystem enforcement SHALL reject traversal, account for symlink races, use explicit roots, preserve unrelated work, and avoid destructive recovery.
+
+#### Scenario: A path escapes an approved root
+- **WHEN** validation or resolution detects traversal or a disallowed symlink target
+- **THEN** WhyCode SHALL reject the operation before mutation
+
+### Requirement: Process and shell safety
+Subprocesses SHALL use explicit argument, environment, working-directory, output, time, process-group, signal, and cancellation policies and SHALL NOT be described as sandboxed merely because WhyCode is written in Rust.
+
+#### Scenario: A subprocess exceeds a bound
+- **WHEN** its time or output budget expires
+- **THEN** WhyCode SHALL terminate the owned process tree according to the platform policy and return a typed bounded result
+
+### Requirement: Secret exclusion
+Credentials, tokens, authorization headers, cookies, private keys, environment secrets, and secret-bearing payloads SHALL be excluded from Git, logs, events, traces, diagnostics, snapshots, fixtures, and public errors.
+
+#### Scenario: Diagnostics are produced
+- **WHEN** WhyCode emits logs or an operator bundle
+- **THEN** redaction and protected-content exclusions SHALL remain active
+
+### Requirement: Provider, OAuth, and MCP validation
+Provider and MCP endpoints, redirects, authentication, scopes, payloads, capabilities, retries, and lifecycle events SHALL be validated and bounded, and credentials SHALL remain scoped to their intended authority.
+
+#### Scenario: A redirect changes destination authority
+- **WHEN** an outbound provider, OAuth, or MCP request follows a redirect
+- **THEN** WhyCode SHALL revalidate destination, credential scope, redirect count, and applicable policy
+
+### Requirement: Capability-limited plugins
+WASI plugin capabilities SHALL be explicit, digest-bound, bounded, revocable, and separate from normal tool permissions and host process authority.
+
+#### Scenario: A plugin lacks a capability
+- **WHEN** it requests the associated host operation
+- **THEN** the host SHALL deny the call without performing the side effect
+
+### Requirement: Git and worktree preservation
+Git and worktree operations SHALL preserve unrelated user work and SHALL NOT force-clean, reset, overwrite, or remove data to recover from an error.
+
+#### Scenario: A Git operation conflicts with local work
+- **WHEN** WhyCode cannot proceed without discarding or overwriting user state
+- **THEN** it SHALL stop and report the conflict
+
+### Requirement: Bounded externally influenced resources
+Every externally influenced queue, stream, cache, retry loop, output buffer, pool, retained collection, and concurrency boundary SHALL have a limit or eviction policy.
+
+#### Scenario: Capacity is exhausted
+- **WHEN** a resource reaches its bound
+- **THEN** WhyCode SHALL apply a stable overload, backpressure, truncation, eviction, or cancellation result
+
+### Requirement: Reviewed dependencies and unsafe Rust
+Major direct dependencies and any unsafe Rust SHALL receive focused review for security, maintenance, platform, lifecycle, and resource implications, and unsafe invariants SHALL be documented with `SAFETY` comments and tests.
+
+#### Scenario: Unsafe code is introduced
+- **WHEN** a platform boundary requires unsafe Rust
+- **THEN** the change SHALL isolate the code, document invariants, and add focused invalid-input and lifecycle tests
+
+### Requirement: Honest security claims
+WhyCode SHALL NOT claim that Rust, permission prompts, WASI, or plugin capabilities sandbox arbitrary host commands or protect against a compromised operating-system account.
+
+#### Scenario: Security behavior is documented
+- **WHEN** WhyCode describes isolation or containment
+- **THEN** it SHALL distinguish memory safety, permission policy, host authority, generated-code isolation, and plugin capability boundaries
+
+## Migrated Detail
+
+The following detail was migrated from `docs/SECURITY.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## Security objective
 

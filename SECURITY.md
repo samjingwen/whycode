@@ -36,4 +36,4 @@ Security-sensitive areas include:
 - Configuration and instruction discovery
 - Service installation and lifecycle
 
-See [docs/SECURITY.md](docs/SECURITY.md) for the architecture, trust boundaries, and explicit non-claims.
+See [the security boundaries specification](openspec/specs/security-boundaries/spec.md) for the architecture, trust boundaries, and explicit non-claims.

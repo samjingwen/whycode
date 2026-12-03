@@ -1,4 +1,56 @@
-# Platform support
+# Platform Support Specification
+
+## Purpose
+
+Defines first-release native targets, platform-sensitive behavior, artifact identity, and unsupported-platform reporting.
+
+## Requirements
+
+### Requirement: First-release ARM64 targets
+The first WhyCode compatibility release SHALL target `aarch64-apple-darwin` and `aarch64-unknown-linux-gnu`.
+
+#### Scenario: A required release artifact is published
+- **WHEN** WhyCode publishes a required first-release artifact
+- **THEN** the artifact SHALL target one required ARM64 triple and SHALL identify its exact source commit
+
+### Requirement: Conditional musl artifact
+A WhyCode `aarch64-unknown-linux-musl` artifact SHALL NOT be published or included in the support claim until separate native validation establishes its supported behavior.
+
+#### Scenario: A musl artifact is proposed
+- **WHEN** maintainers propose a Linux AArch64 musl artifact
+- **THEN** native musl verification SHALL pass before the artifact is included in the support claim
+
+### Requirement: Excluded targets
+Windows and x86_64 SHALL remain outside the first-release support claim unless a superseding accepted decision adds them with native verification.
+
+#### Scenario: An excluded host is detected
+- **WHEN** a user attempts to install or run an unsupported artifact
+- **THEN** WhyCode SHALL fail clearly without implying supported native coverage
+
+### Requirement: Native verification
+Platform claims SHALL require native execution on the claimed operating system and architecture and SHALL NOT be inferred from cross-compilation or another platform's results.
+
+#### Scenario: Platform evidence is reported
+- **WHEN** release evidence lists a supported target
+- **THEN** it SHALL include the native host, WhyCode commit, toolchain, build profile, commands, results, and limitations
+
+### Requirement: Platform-sensitive isolation
+Process lifecycle, PTYs, filesystems, services, credentials, paths, networking, Git, and shell behavior SHALL be isolated behind platform-aware boundaries and tested natively.
+
+#### Scenario: Platform-sensitive code changes
+- **WHEN** a change affects one of those boundaries
+- **THEN** each supported native platform SHALL receive applicable focused verification
+
+### Requirement: Distinct artifact identity
+Artifacts SHALL use WhyCode names, versions, target triples, and source-commit association and SHALL NOT install an `opencode` executable or reuse official artifact names.
+
+#### Scenario: Artifact metadata is inspected
+- **WHEN** an operator examines a WhyCode artifact
+- **THEN** its implementation version and OpenCode protocol compatibility version SHALL be distinguishable
+
+## Migrated Detail
+
+The following detail was migrated from `docs/PLATFORMS.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## First-release matrix
 

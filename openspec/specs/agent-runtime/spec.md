@@ -1,4 +1,84 @@
-# Runtime semantics
+# Agent Runtime Specification
+
+## Purpose
+
+Defines durable session execution, command serialization, event ordering, provider and tool loops, permissions, cancellation, recovery, compaction, error behavior, and shutdown.
+
+## Requirements
+
+### Requirement: Durable runtime entities
+Sessions, messages, parts, runs, steps, pending interactions, and runtime resources SHALL have stable identities and durable lifecycle state when they are externally observable or needed for recovery.
+
+#### Scenario: A prompt is accepted
+- **WHEN** WhyCode accepts work for a session
+- **THEN** it SHALL durably establish the owning run before provider or tool side effects begin
+
+### Requirement: Serialized session mutation
+Commands whose validity depends on one session's current state SHALL pass through one logical serialization boundary.
+
+#### Scenario: Conflicting commands arrive
+- **WHEN** incompatible commands target the same session concurrently
+- **THEN** WhyCode SHALL apply one valid order and reject or reevaluate stale transitions
+
+### Requirement: Atomic transition and event ordering
+An externally visible durable transition and its event record SHALL commit atomically before the event is published.
+
+#### Scenario: A transaction rolls back
+- **WHEN** a mutation transaction does not commit
+- **THEN** subscribers SHALL NOT observe an event representing that transition
+
+### Requirement: Permission before side effect
+The runtime SHALL validate the exact represented operation and resolve required permission or form interactions before a tool, process, Git, filesystem, MCP, PTY, provider, or plugin side effect begins.
+
+#### Scenario: Approval is required
+- **WHEN** an operation needs approval
+- **THEN** WhyCode SHALL create a durable pending interaction and SHALL NOT begin the side effect until one valid terminal decision is accepted
+
+### Requirement: Hierarchical cancellation
+Cancellation SHALL propagate from a run to its owned provider attempts, tools, subprocess trees, MCP requests, PTYs, plugin calls, and compaction work within documented graceful and forced-settlement bounds.
+
+#### Scenario: A child ignores cancellation
+- **WHEN** an owned child exceeds its graceful cancellation interval
+- **THEN** WhyCode SHALL apply the platform-appropriate forced-settlement policy and record the outcome
+
+### Requirement: Disconnect-independent ownership
+Client transport disconnect SHALL NOT implicitly cancel durable work unless the initiating operation explicitly defines disconnect cancellation.
+
+#### Scenario: A streaming client disconnects
+- **WHEN** the transport is lost while durable work remains active
+- **THEN** the work SHALL follow its declared ownership policy and reconnect SHALL NOT duplicate committed output
+
+### Requirement: Deterministic restart recovery
+Startup recovery SHALL classify every nonterminal durable operation from committed state and verified live-resource identity and SHALL NOT assume an external stream, process, PTY, or request survived.
+
+#### Scenario: The service restarts during a run
+- **WHEN** recovery finds incomplete work
+- **THEN** it SHALL apply the documented resume, retry, interrupt, fail, cancel, or cleanup transition for that state
+
+### Requirement: Safe compaction
+Compaction SHALL record its source range and activation durably and SHALL preserve the previously valid context until the new result commits successfully.
+
+#### Scenario: Compaction fails
+- **WHEN** summary generation is cancelled or fails
+- **THEN** the earlier active context SHALL remain valid
+
+### Requirement: Typed and redacted errors
+Runtime failures SHALL retain stable categories, retry classification, public mapping, redaction policy, and safe source context.
+
+#### Scenario: An internal boundary fails
+- **WHEN** a provider, tool, storage, MCP, terminal, process, or plugin operation fails
+- **THEN** WhyCode SHALL expose the documented typed outcome without protected payloads
+
+### Requirement: Ordered shutdown
+Shutdown SHALL stop admission, persist required intent, cancel or settle owned tasks, close listeners and streams, terminate owned subprocesses and PTYs, flush durable state, and report incomplete cleanup.
+
+#### Scenario: Shutdown budget expires
+- **WHEN** an owned resource does not settle within the shutdown budget
+- **THEN** WhyCode SHALL apply its forced-cleanup policy and SHALL report the unresolved outcome
+
+## Migrated Detail
+
+The following detail was migrated from `docs/RUNTIME.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## Purpose
 

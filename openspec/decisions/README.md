@@ -1,6 +1,8 @@
 # Architecture decision records
 
-Architecture decision records capture accepted choices that constrain WhyCode implementation and compatibility claims.
+Architecture decision records preserve the rationale for accepted choices that constrain WhyCode implementation and compatibility claims.
+Current normative requirements live under [`../specs/`](../specs/).
+A future requirement change must use an OpenSpec change, and a conflicting accepted decision requires a new superseding decision record.
 
 | ADR | Decision | Status |
 | --- | --- | --- |
@@ -12,4 +14,4 @@ Architecture decision records capture accepted choices that constrain WhyCode im
 | [0006](0006-arm64-platform-scope.md) | Target macOS ARM64 and Linux AArch64 for the first release. | Accepted |
 | [0007](0007-whycode-product-identity.md) | Use WhyCode and `whycode` as the product and runtime identity. | Accepted |
 
-Changing an accepted decision requires a new superseding ADR rather than rewriting its history.
+Changing an accepted decision requires a new superseding decision record rather than rewriting its history.

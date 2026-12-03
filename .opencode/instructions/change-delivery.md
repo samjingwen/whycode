@@ -1,7 +1,7 @@
 # WhyCode change delivery
 
 This policy applies to the WhyCode repository and its explicitly assigned implementation worktrees.
-Read it together with `AGENTS.md` and the applicable compatibility, architecture, conformance, runtime, storage, security, plugin, platform, and release documentation.
+Read it together with `AGENTS.md`, the applicable specifications under `openspec/specs/`, and the accepted decisions under `openspec/decisions/`.
 Do not depend on an instruction file in a parent workspace.
 
 ## Scope and authority
@@ -42,8 +42,8 @@ The absence of remote checks does not waive executable quality checks, independe
 
 ## Implement within accepted decisions
 
-- Read the relevant ADRs and domain documents before changing an accepted behavior or architecture boundary.
-- Update or supersede the applicable ADR before implementing a conflicting technical decision.
+- Read the relevant OpenSpec specifications and accepted decisions before changing an accepted behavior or architecture boundary.
+- Propose current requirement changes through an OpenSpec change and add a superseding decision record before implementing a conflicting accepted decision.
 - Keep the OpenCode `v2.2.7` wire and observed behavior contract distinct from WhyCode's implementation identity.
 - Maintain the documented JavaScript and TypeScript plugin ABI break rather than introducing partial hidden compatibility.
 - Keep Windows and x86_64 outside the first-release claim unless a new approved decision expands the platform matrix.

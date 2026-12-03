@@ -1,4 +1,56 @@
-# Compatibility contract
+# Compatibility Contract Specification
+
+## Purpose
+
+Defines full server and functional runtime parity with the frozen OpenCode reference, accepted deviations, evidence priority, and release acceptance.
+
+## Requirements
+
+### Requirement: Full server and functional runtime parity
+WhyCode SHALL pursue full server and functional runtime parity with OpenCode `v2.2.7` at commit `fedc6f208aa2bd54c1019227214568083f6380ad` across wire, behavior, clients, providers, platforms, and supported extensions.
+
+#### Scenario: Compatibility is claimed
+- **WHEN** WhyCode claims compatibility with the frozen release
+- **THEN** every applicable compatibility dimension SHALL have accepted executable evidence
+
+### Requirement: Unchanged official-client consumption
+Official OpenCode clients SHALL be used unchanged as conformance consumers where they can select a server endpoint.
+
+#### Scenario: An official client connects
+- **WHEN** a supported official client targets WhyCode
+- **THEN** the client SHALL operate without WhyCode-specific patches for the accepted scenario
+
+### Requirement: Distinct implementation identity
+The executable, service, version, runtime namespace, and implementation identity SHALL be `whycode`, and WhyCode SHALL NOT claim to be the official OpenCode implementation.
+
+#### Scenario: Identity is reported
+- **WHEN** a client or operator requests implementation identity
+- **THEN** the response SHALL identify WhyCode separately from its OpenCode protocol compatibility target
+
+### Requirement: Explicit accepted deviations
+WhyCode SHALL limit accepted deviations to the documented plugin ABI break, distinct identity, fresh-state policy, client ownership boundary, and first-release platform exclusions unless a new accepted change records another deviation.
+
+#### Scenario: A new incompatibility is discovered
+- **WHEN** WhyCode intentionally differs from the frozen reference
+- **THEN** the difference SHALL require a specification update, conformance case, client-impact statement, and explicit approval
+
+### Requirement: Evidence-priority resolution
+Compatibility decisions SHALL use immutable protocol evidence, observed frozen-binary behavior, pinned source and tests, unchanged official-client behavior, and release documentation together.
+
+#### Scenario: Evidence conflicts
+- **WHEN** reliable compatibility evidence disagrees
+- **THEN** maintainers SHALL record the conflict and resolve it through a focused differential scenario rather than silently selecting one source
+
+### Requirement: Compatibility release gate
+WhyCode SHALL NOT claim frozen-release compatibility until every frozen operation is accounted for, deterministic differential scenarios pass, official-client scenarios pass, supported integration evidence exists, native platform verification passes, and no release-blocking security or correctness defect remains.
+
+#### Scenario: A compatibility release is proposed
+- **WHEN** maintainers evaluate a release candidate
+- **THEN** every acceptance item and remaining approved deviation SHALL be documented with exact evidence
+
+## Migrated Detail
+
+The following detail was migrated from `docs/COMPATIBILITY.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## Purpose
 
@@ -9,7 +61,7 @@ It also records intentional compatibility breaks and prevents broad claims based
 
 The sole compatibility target for the first release is OpenCode `v2.2.7` at commit `fedc6f208aa2bd54c1019227214568083f6380ad`.
 The target does not move when OpenCode changes.
-See the [provenance record](../provenance/README.md) for provenance and hashes.
+See the [provenance record](../../../provenance/README.md) for provenance and hashes.
 
 ## Compatibility dimensions
 

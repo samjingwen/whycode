@@ -1,4 +1,64 @@
-# Differential conformance
+# Differential Conformance Specification
+
+## Purpose
+
+Defines the harness, deterministic fixtures, transcript comparison, canonicalization limits, result classification, and release evidence for comparing WhyCode with the frozen reference.
+
+## Requirements
+
+### Requirement: Identical deterministic scenarios
+The conformance harness SHALL drive identical deterministic scenarios against the verified frozen reference and an exact WhyCode candidate commit in separate disposable namespaces.
+
+#### Scenario: A differential scenario runs
+- **WHEN** the harness executes a scenario
+- **THEN** both implementations SHALL receive equivalent inputs and the harness SHALL capture their externally visible results
+
+### Requirement: Complete observable comparison
+Conformance comparison SHALL include status codes, headers, response bodies, SSE frames, WebSocket behavior, event order, errors, state transitions, cancellation, reconnects, recovery, and applicable client-visible side effects.
+
+#### Scenario: Results differ
+- **WHEN** candidate and reference observations are not semantically equivalent
+- **THEN** the harness SHALL retain the difference and classify it without hiding missing fields, changed order, error categories, or transitions
+
+### Requirement: Restricted canonicalization
+Canonicalization SHALL be limited to proven nondeterministic values such as approved timestamps, generated identifiers, ports, and disposable paths.
+
+#### Scenario: A value differs between runs
+- **WHEN** maintainers propose canonicalizing that value
+- **THEN** they SHALL first demonstrate that the value is nondeterministic and not part of the observable contract
+
+### Requirement: Deterministic fixtures first
+Provider, OAuth, MCP, repository, tool, Git, PTY, and failure scenarios SHALL use deterministic fixtures as the primary reproducible evidence.
+
+#### Scenario: Live integration evidence exists
+- **WHEN** an approved live provider or OAuth scenario runs
+- **THEN** its evidence SHALL supplement rather than replace deterministic fixture coverage
+
+### Requirement: Fault and recovery coverage
+The harness SHALL exercise controlled termination, restart, dropped connections, malformed input, storage faults, slow consumers, cancellation races, uncooperative children, and recovery boundaries.
+
+#### Scenario: A fault is injected
+- **WHEN** the harness triggers a supported fault
+- **THEN** the resulting durable state, events, errors, and resource settlement SHALL be compared and retained
+
+### Requirement: Evidence-backed result classification
+Every conformance result SHALL be classified as `match`, `candidate defect`, `reference defect`, `contract ambiguity`, `approved deviation`, or `harness defect` with supporting artifacts.
+Only `match` and `approved deviation` SHALL count toward release acceptance.
+
+#### Scenario: A result is triaged
+- **WHEN** maintainers classify a conformance result
+- **THEN** the report SHALL identify the supporting evidence and SHALL NOT weaken comparison rules to make the scenario pass
+
+### Requirement: Conformance release gate
+Release acceptance SHALL require the applicable deterministic suites, native platform runs, official-client scenarios, security checks, fault injection, and retained evidence to pass at the exact candidate commit.
+
+#### Scenario: Required evidence is missing
+- **WHEN** a required suite or native platform result is unavailable
+- **THEN** the release SHALL remain unaccepted and the missing evidence SHALL be reported
+
+## Migrated Detail
+
+The following detail was migrated from `docs/CONFORMANCE.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## Objective
 
@@ -9,7 +69,7 @@ The harness must exist before broad runtime implementation so behavior is discov
 
 ## Reference and candidate
 
-The reference is an official OpenCode `v2.2.7` artifact whose digest appears in the [provenance record](../provenance/README.md).
+The reference is an official OpenCode `v2.2.7` artifact whose digest appears in the [provenance record](../../../provenance/README.md).
 The candidate is an exact locally built WhyCode commit.
 
 Each process runs with:
@@ -218,4 +278,4 @@ Before a compatibility release:
 - Official-client scenarios must pass without patches.
 - Approved live provider and OAuth validation must be complete.
 - Security, fuzzing, fault-injection, and soak findings must be resolved or explicitly accepted.
-- `docs/COMPATIBILITY.md` must list every remaining deviation.
+- `openspec/specs/compatibility-contract/spec.md` must list every remaining deviation.
