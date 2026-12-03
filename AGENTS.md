@@ -11,8 +11,9 @@ These instructions apply to the repository root and every directory below it.
 
 ## Current milestone
 
-- The repository is in a documentation-first and conformance-first milestone.
-- Do not add runtime implementation code until the documentation baseline has been reviewed and the conformance harness work has been authorized.
+- The repository is in an OpenSpec-first and conformance-first milestone.
+- Treat `openspec/specs/` as the authoritative current requirements baseline.
+- Do not add runtime implementation code until the OpenSpec baseline has been reviewed and the conformance harness work has been authorized.
 - Keep implementation changes separate from documentation review unless the user explicitly expands the task.
 - Treat unresolved behavior as an inventory or conformance question rather than silently choosing an implementation.
 
@@ -46,7 +47,7 @@ These instructions apply to the repository root and every directory below it.
 ## Architecture requirements
 
 - Keep wire DTOs and the route manifest in a protocol crate generated from the frozen OpenAPI document.
-- Use Axum and Tower for HTTP serving, middleware, limits, streaming, and graceful shutdown unless a later ADR replaces them.
+- Use Axum and Tower for HTTP serving, middleware, limits, streaming, and graceful shutdown unless a later accepted decision replaces them.
 - Model sessions and agent execution as explicit durable state machines.
 - Persist externally visible state transitions transactionally before publishing their events.
 - Use fresh SQLite storage with repository-owned append-only migrations after the initial baseline.
@@ -64,7 +65,7 @@ These instructions apply to the repository root and every directory below it.
 - Canonicalize only proven nondeterministic values such as temporary paths, ports, timestamps, and generated identifiers.
 - Never canonicalize event order, missing fields, error categories, or state transitions to hide incompatibility.
 - Treat route presence without matching behavior as incomplete.
-- Record every accepted deviation in `docs/COMPATIBILITY.md`.
+- Record every accepted deviation in `openspec/specs/compatibility-contract/spec.md`.
 
 ## Security requirements
 
@@ -102,8 +103,9 @@ These instructions apply to the repository root and every directory below it.
 ## Documentation standards
 
 - Keep each complete sentence on its own physical line in long Markdown files.
-- Update the relevant ADR when changing an accepted architectural decision.
-- Keep commands, paths, target triples, version pins, and compatibility claims consistent across documents.
+- Change current requirements through an OpenSpec change rather than editing accepted behavior without a reviewable proposal.
+- Add a new decision record when changing an accepted architectural decision, and do not rewrite historical decisions.
+- Keep commands, paths, target triples, version pins, and compatibility claims consistent across specifications, decisions, policies, and entry documents.
 - Mark hypotheses and unresolved behavior explicitly.
 - Link claims about the frozen contract to checked-in source evidence or reproducible inventory commands.
 

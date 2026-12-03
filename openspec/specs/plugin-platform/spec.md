@@ -1,11 +1,77 @@
-# Plugin model
+# Plugin Platform Specification
+
+## Purpose
+
+Defines the Rust-first WebAssembly component plugin model, interface versioning, capability enforcement, lifecycle, state, SDK, provenance, and permanent JavaScript ABI exclusion.
+
+## Requirements
+
+### Requirement: Rust-first WebAssembly components
+WhyCode plugins SHALL use versioned WebAssembly component interfaces and WASI capabilities hosted by Wasmtime.
+
+#### Scenario: A plugin is loaded
+- **WHEN** WhyCode loads a plugin component
+- **THEN** the host SHALL validate its manifest, digest, interface compatibility, requested capabilities, and resource policy before instantiation
+
+### Requirement: No ambient plugin authority
+Plugins SHALL begin without ambient filesystem, network, environment, subprocess, credential, provider, MCP, clock, random, or host-service authority.
+
+#### Scenario: A plugin requests an undeclared operation
+- **WHEN** the component calls a capability it was not granted
+- **THEN** the host SHALL deny the call without performing the side effect
+
+### Requirement: Digest-bound grants
+Capability grants SHALL bind to the plugin identity, component digest, interface version, and declared capability set.
+
+#### Scenario: Plugin bytes change
+- **WHEN** installed component content has a different digest
+- **THEN** WhyCode SHALL NOT transfer the earlier grant automatically
+
+### Requirement: Per-call enforcement and bounds
+Every plugin host call SHALL enforce current grants, WhyCode permissions, input and output limits, memory limits, deadlines, cancellation, concurrency, host-call limits, and owned-resource cleanup.
+
+#### Scenario: A plugin exceeds a limit
+- **WHEN** a plugin call exceeds an enforced resource or time bound
+- **THEN** the invocation SHALL fail with a typed result and no owned host operation SHALL remain detached
+
+### Requirement: Atomic plugin lifecycle
+Plugin initialization, contribution publication, upgrade, disablement, and removal SHALL be explicit, bounded, and atomic from the runtime's perspective.
+
+#### Scenario: Initialization fails
+- **WHEN** a plugin traps, times out, or returns an error during initialization
+- **THEN** no partial tools, commands, agents, skills, instructions, providers, or other contributions SHALL become visible
+
+### Requirement: Isolated plugin state
+Plugin state SHALL be namespaced, transactional, quota-limited, and inaccessible to other plugins or protected runtime tables.
+
+#### Scenario: A plugin requests another namespace
+- **WHEN** the plugin attempts to access state outside its identity
+- **THEN** WhyCode SHALL deny the request without revealing whether the target key exists
+
+### Requirement: Rust SDK and test host
+WhyCode SHALL provide a Rust SDK with generated bindings, safe interfaces, manifest helpers, packaging, digest calculation, compatibility checks, and a denial-by-default test host.
+
+#### Scenario: An author tests a plugin
+- **WHEN** the SDK test host runs the component
+- **THEN** capabilities SHALL default to denial and tests SHALL grant only the capabilities they require
+
+### Requirement: No JavaScript or TypeScript plugin ABI
+WhyCode SHALL NOT load, emulate, or execute OpenCode JavaScript or TypeScript plugin packages.
+
+#### Scenario: Configuration references an unsupported plugin
+- **WHEN** WhyCode encounters an OpenCode JavaScript or TypeScript plugin declaration
+- **THEN** it SHALL report an explicit unsupported-plugin compatibility error and SHALL NOT execute package-manager or JavaScript code
+
+## Migrated Detail
+
+The following detail was migrated from `docs/PLUGINS.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## Decision
 
 WhyCode plugins are Rust-first components using the WebAssembly component model and WASI interfaces hosted by Wasmtime.
 WhyCode does not load or emulate OpenCode JavaScript or TypeScript plugin ABIs.
 
-This is an intentional compatibility break recorded in [COMPATIBILITY.md](COMPATIBILITY.md) and [ADR 0004](adr/0004-rust-wasi-plugins.md).
+This is an intentional compatibility break recorded in [the compatibility contract](../compatibility-contract/spec.md) and [decision 0004](../../decisions/0004-rust-wasi-plugins.md).
 
 ## Goals
 

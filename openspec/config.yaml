@@ -1,0 +1,43 @@
+schema: spec-driven
+
+context: |
+  WhyCode is an independent Rust agent harness pursuing full server and functional runtime parity with OpenCode v2.2.7 at commit fedc6f208aa2bd54c1019227214568083f6380ad.
+  The frozen OpenAPI source under provenance/opencode-v2.2.7 is immutable evidence.
+  openspec/specs on protected master is the authoritative source for accepted current product requirements; feature-branch edits remain proposed until exact-head review and protected merge are complete.
+  Runtime implementation remains blocked until the OpenSpec baseline is reviewed and conformance-harness work is authorized.
+  WhyCode uses fresh state and never inspects, imports, migrates, or modifies historical OpenCode or prior experimental runtime state or credentials.
+  The first release targets macOS ARM64 and Linux AArch64, excludes Windows and x86_64, and uses distinct native artifacts.
+  OpenCode JavaScript and TypeScript plugin ABIs are unsupported.
+  Long Markdown files place each complete sentence on its own physical line.
+  GitHub-hosted CI is disabled, so exact-head local verification and protected pull-request delivery are required.
+
+rules:
+  proposal:
+    - State compatibility impact, migration impact, security impact, and explicit exclusions.
+    - Link behavior changes to affected capability specifications.
+  specs:
+    - Use normative SHALL or MUST language for requirements.
+    - Give every requirement at least one concrete WHEN and THEN scenario.
+    - Preserve exact version pins, target triples, hashes, commands, and compatibility claims.
+  design:
+    - Separate observed reference behavior, accepted decisions, hypotheses, and unresolved conformance questions.
+    - Keep generated protocol ownership, runtime state machines, storage transactions, and platform boundaries explicit.
+  tasks:
+    - Include local validation, source-hash verification, stale-link checks, and independent full-diff review when applicable.
+    - Do not combine runtime implementation with documentation-only changes unless the proposal explicitly authorizes both.
+
+operations:
+  apply:
+    guidance:
+      - Read every affected main specification before editing implementation or repository policy.
+      - Preserve frozen source evidence and unrelated user work.
+  archive:
+    guidance:
+      - Validate the change and all main specifications before archiving.
+      - Require complete artifacts and tasks; do not allow confirmation to override incomplete work.
+      - Require concrete evidence that the implemented change completed exact-head local verification, independent full-diff review, protected pull-request merge, and applicable acceptance requirements.
+      - Leave the change active when acceptance evidence is unavailable, incomplete, names a different head, or any delta cannot be synchronized.
+      - Require every applicable delta to be synchronized before the archive move; never archive an unsynchronized delta.
+      - Record every capability retirement in openspec/retired-capabilities.json with the full capability path, expected archive path, capability-specific decision marker, accepted implementation commit, and reason before deleting its main specification.
+      - Treat sync and archive edits as a follow-up proposed revision that must pass its own exact-head validation, independent review, and protected merge before becoming accepted on master.
+      - Confirm archived requirements remain traceable to accepted decisions and executable evidence plans.

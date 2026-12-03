@@ -1,4 +1,49 @@
-# Roadmap
+# Delivery Roadmap Specification
+
+## Purpose
+
+Defines evidence-based milestones, implementation gates, release progression, downstream-integration holds, and deferred scope.
+
+## Requirements
+
+### Requirement: Evidence-based milestone progression
+WhyCode SHALL progress through documented milestones only after the current milestone's deliverables and exit criteria have accepted evidence.
+
+#### Scenario: A later milestone begins
+- **WHEN** maintainers propose work assigned to a later milestone
+- **THEN** all prerequisite milestone exit criteria SHALL be satisfied or the exception SHALL be explicitly approved and documented
+
+### Requirement: Documentation and conformance first
+Broad runtime implementation SHALL NOT begin until the OpenSpec baseline, frozen reference, behavioral inventory plan, and differential-conformance foundation are reviewed and authorized.
+
+#### Scenario: Runtime implementation is proposed
+- **WHEN** a change adds broad runtime implementation
+- **THEN** maintainers SHALL verify the documentation and conformance authorization gate before accepting the change
+
+### Requirement: Fresh-state development
+Every development and conformance milestone SHALL use owned disposable namespaces and SHALL NOT read normal OpenCode or WhyCode state or credentials.
+
+#### Scenario: A milestone test environment starts
+- **WHEN** the environment prepares state, repositories, homes, or credentials
+- **THEN** those resources SHALL be fresh, owned, disposable, and isolated from developer state
+
+### Requirement: Downstream integration hold
+The official OpenCode runtime SHALL remain the default in downstream integrations until WhyCode passes its separate acceptance criteria and a downstream switch is explicitly authorized.
+
+#### Scenario: A downstream consumer considers WhyCode
+- **WHEN** WhyCode source or artifacts exist but downstream acceptance is incomplete
+- **THEN** the consumer SHALL remain on the official runtime
+
+### Requirement: Deferred scope remains explicit
+Windows, x86_64, JavaScript plugin ABI compatibility, historical-state import, unapproved live-provider validation, and other deferred items SHALL NOT be represented as first-release commitments.
+
+#### Scenario: Deferred work is proposed
+- **WHEN** a change adds a deferred capability
+- **THEN** it SHALL include a focused accepted specification and the required platform, security, migration, or conformance evidence
+
+## Migrated Detail
+
+The following detail was migrated from `docs/ROADMAP.md` at baseline commit `92ff44074d6369955f4dc7d378b6b484ca433190` and remains authoritative where it does not conflict with the normative requirements above.
 
 ## Delivery model
 

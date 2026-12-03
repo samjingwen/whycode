@@ -1,5 +1,8 @@
 # Frozen reference provenance
 
+The normative freeze, verification, execution-isolation, change-control, and attribution requirements live in [the reference provenance specification](../openspec/specs/reference-provenance/spec.md).
+The normative frozen HTTP inventory requirements live in [the API contract specification](../openspec/specs/api-contract/spec.md).
+
 ## Selected release
 
 WhyCode targets the following immutable OpenCode release:
