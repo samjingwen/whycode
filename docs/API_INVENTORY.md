@@ -133,5 +133,5 @@ Each gap must be covered by observed-behavior inventory and differential scenari
 ## Historical comparison
 
 The earlier OpenCode `v2.1.4` planning snapshot contained 124 paths, 149 operations, and 293 schemas.
-TrueCode does not use those numbers as implementation or acceptance targets.
+WhyCode does not use those numbers as implementation or acceptance targets.
 The growth to 139 paths, 170 operations, and 497 schemas is one reason the release target is frozen before implementation.

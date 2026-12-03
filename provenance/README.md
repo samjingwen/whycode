@@ -2,7 +2,7 @@
 
 ## Selected release
 
-TrueCode targets the following immutable OpenCode release:
+WhyCode targets the following immutable OpenCode release:
 
 | Field | Value |
 | --- | --- |
@@ -45,7 +45,7 @@ It is necessary source evidence, but it is not sufficient proof of runtime parit
 Observed behavior, OpenCode tests, streaming transcripts, error behavior, and unchanged official-client operation are also required.
 
 The earlier `v2.1.4` planning snapshot contained 124 paths, 149 operations, and 293 schemas.
-Those numbers are historical context only and are not TrueCode's target contract.
+Those numbers are historical context only and are not WhyCode's target contract.
 
 ## Reference release artifacts
 
@@ -59,7 +59,7 @@ The following official artifacts are the primary comparison binaries for support
 | `SHA256SUMS` | `72c73a07124c65662239facaa7da2f3fe474078bbd4cbfa68bf90ae8fdca3b8b` |
 
 Reference artifacts must be downloaded into disposable, ignored test storage and verified before execution.
-They must not read a developer's normal OpenCode or TrueCode state.
+They must not read a developer's normal OpenCode or WhyCode state.
 
 ## Freeze policy
 
@@ -71,4 +71,4 @@ Compatibility work for another release must not silently alter claims for `v2.2.
 
 OpenCode is Copyright (c) 2025 opencode and is licensed under the MIT License.
 The preserved license text remains authoritative for copied OpenCode material.
-TrueCode's own source is separately covered by the repository root `LICENSE`.
+WhyCode's own source is separately covered by the repository root `LICENSE`.

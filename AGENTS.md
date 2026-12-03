@@ -1,12 +1,12 @@
-# TrueCode agent instructions
+# WhyCode agent instructions
 
 These instructions apply to the repository root and every directory below it.
 
 ## Product identity
 
-- TrueCode is an independent Rust reimplementation of the OpenCode server and runtime.
-- Use `truecode` for the binary, service, version, and fresh runtime namespace.
-- Do not present TrueCode as the official OpenCode binary or as an OpenCode-maintained project.
+- WhyCode is an independent Rust agent harness that reimplements the OpenCode server and functional runtime.
+- Use `whycode` for the binary, service, version, and fresh runtime namespace.
+- Do not present WhyCode as the official OpenCode binary or as an OpenCode-maintained project.
 - Describe the compatibility goal as full server and functional runtime parity, not literal total parity.
 
 ## Current milestone
@@ -36,9 +36,9 @@ These instructions apply to the repository root and every directory below it.
 
 ## Runtime state and data safety
 
-- Start from fresh TrueCode runtime state.
+- Start from fresh WhyCode runtime state.
 - Never inspect, import, migrate, or modify old OpenCode databases, sessions, retained data, or provider credentials.
-- Never inspect or reuse previous TrueCode runtime state or credentials.
+- Never inspect or reuse previous WhyCode runtime state or credentials.
 - Use newly provided dedicated credentials only for approved live provider and OAuth conformance tests.
 - Run tests in owned disposable config, data, cache, home, repository, and credential namespaces.
 - Never point destructive or mutation tests at a developer's normal home directory or working repositories.
@@ -59,7 +59,7 @@ These instructions apply to the repository root and every directory below it.
 ## Protocol and conformance standards
 
 - Build the differential conformance harness before broad runtime implementation.
-- Drive identical deterministic scenarios against the frozen reference binary and TrueCode.
+- Drive identical deterministic scenarios against the frozen reference binary and WhyCode.
 - Compare status codes, headers, response bodies, SSE frames, event order, errors, cancellation, reconnects, and recovery.
 - Canonicalize only proven nondeterministic values such as temporary paths, ports, timestamps, and generated identifiers.
 - Never canonicalize event order, missing fields, error categories, or state transitions to hide incompatibility.

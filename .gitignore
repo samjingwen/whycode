@@ -4,7 +4,7 @@
 !.env.example
 .idea/
 .vscode/
-.truecode/
+.whycode/
 target/
 dist/
 coverage/

@@ -5,14 +5,14 @@
 
 ## Context
 
-TrueCode needs full server and functional runtime parity while improving control over memory, process ownership, event ordering, cancellation, and service lifecycle.
+WhyCode needs full server and functional runtime parity while improving control over memory, process ownership, event ordering, cancellation, and service lifecycle.
 The runtime coordinates HTTP streams, provider streams, subprocesses, PTYs, MCP peers, plugins, and durable SQLite state.
 
 Implicit shared state and unowned background tasks would make recovery and conformance difficult.
 
 ## Decision
 
-TrueCode will be a stable-Rust workspace organized around protocol, server, runtime, storage, providers, tools, terminal, MCP, plugins, service CLI, and conformance boundaries.
+WhyCode will be a stable-Rust workspace organized around protocol, server, runtime, storage, providers, tools, terminal, MCP, plugins, service CLI, and conformance boundaries.
 
 Axum and Tower are the planned HTTP stack.
 Tokio is the planned asynchronous runtime.

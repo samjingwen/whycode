@@ -2,10 +2,10 @@
 
 ## Scope
 
-TrueCode uses a fresh SQLite database for durable server and runtime state.
-The physical schema is native to TrueCode and is not an OpenCode database clone.
+WhyCode uses a fresh SQLite database for durable server and runtime state.
+The physical schema is native to WhyCode and is not an OpenCode database clone.
 
-No old OpenCode or TrueCode database may be opened, inspected, imported, attached, or migrated as part of this project.
+No old OpenCode or WhyCode database may be opened, inspected, imported, attached, or migrated as part of this project.
 Conformance compares public logical behavior, not private table layouts.
 
 ## Storage principles
@@ -21,13 +21,13 @@ Conformance compares public logical behavior, not private table layouts.
 
 ## Database ownership
 
-The service owns one database per TrueCode runtime namespace.
+The service owns one database per WhyCode runtime namespace.
 Tests create a database only inside their disposable namespace.
 
 The planned Rust boundary uses `rusqlite` or an equivalently direct SQLite binding behind a bounded blocking executor.
 The exact crate and pooling strategy require a dependency ADR before implementation.
 
-SQLite writes are serialized by SQLite and coordinated through a bounded TrueCode write path.
+SQLite writes are serialized by SQLite and coordinated through a bounded WhyCode write path.
 Read concurrency is permitted only when it does not violate snapshot and ordering expectations.
 HTTP handlers never retain a transaction while waiting for runtime work.
 
@@ -103,7 +103,7 @@ Late completion is rejected when its run or step no longer owns the operation.
 
 ## Migrations
 
-The initial baseline creates an empty TrueCode database.
+The initial baseline creates an empty WhyCode database.
 Every later schema change uses a new immutable migration.
 
 Migrations must be:
@@ -150,7 +150,7 @@ Cleanup detects both unreachable files and missing referenced files without dele
 
 ## Backup and recovery
 
-Fresh-state policy does not remove the need for TrueCode-native backup once users create new state.
+Fresh-state policy does not remove the need for WhyCode-native backup once users create new state.
 Backup uses SQLite's supported online backup or snapshot mechanisms rather than copying a live database and journal independently.
 
 Startup recovery checks:

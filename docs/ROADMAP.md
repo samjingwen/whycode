@@ -2,7 +2,7 @@
 
 ## Delivery model
 
-TrueCode is delivered through evidence-based milestones.
+WhyCode is delivered through evidence-based milestones.
 Milestones close only when their exit criteria are met.
 Dates do not override correctness, conformance, or security requirements.
 
@@ -48,7 +48,7 @@ Local exact-head verification, independent Hardlook review, protected pull reque
 
 - Every one of the 170 operations maps to a planned executable scenario.
 - The harness can detect intentional differences in status, JSON, SSE order, errors, cancellation, and side effects.
-- No harness process reads normal OpenCode or TrueCode state.
+- No harness process reads normal OpenCode or WhyCode state.
 - Reference runs terminate all owned process descendants.
 - Unknown behavior is recorded as an inventory question with a reproducible probe.
 
@@ -61,7 +61,7 @@ Local exact-head verification, independent Hardlook review, protected pull reque
 - Axum and Tower transport foundation
 - Authentication and pairing middleware
 - Strict configuration and location handling
-- `truecode` service CLI and implementation identity
+- `whycode` service CLI and implementation identity
 - Fresh SQLite baseline schema, migration runner, repository boundary, and event outbox
 - Startup, readiness, status, graceful shutdown, and stale-owner handling
 - Local formatting, lint, unit, integration, and conformance entrypoints
@@ -70,7 +70,7 @@ Local exact-head verification, independent Hardlook review, protected pull reque
 
 - Protocol generation is reproducible and generated files are not hand-edited.
 - Foundation routes match differential status, header, body, and error cases.
-- Fresh-state tests prove no OpenCode or prior TrueCode path is discovered.
+- Fresh-state tests prove no OpenCode or prior WhyCode path is discovered.
 - Storage crash tests prove committed transitions and outbox events remain consistent.
 - Service lifecycle passes natively on macOS ARM64 and Linux AArch64 for implemented behavior.
 
@@ -166,14 +166,14 @@ Local exact-head verification, independent Hardlook review, protected pull reque
 - Source-bound macOS ARM64 and Linux AArch64 artifacts with digests
 - Installation, configuration, service, troubleshooting, and rollback documentation
 - Compatibility statement scoped to OpenCode `v2.2.7`
-- TrueCode-native backup and recovery documentation
+- WhyCode-native backup and recovery documentation
 - TenAxe candidate integration behind an explicit implementation selection
 
 ### Exit criteria
 
 - Artifacts come from a clean protected `master` revision.
 - Artifact manifests identify source, toolchain, target, and protocol compatibility.
-- TrueCode retains a distinct binary and version identity.
+- WhyCode retains a distinct binary and version identity.
 - TenAxe's existing tool denials and security boundaries remain in force.
 - The official OpenCode runtime remains the downstream default until separate acceptance authorizes a switch.
 
@@ -184,7 +184,7 @@ The following work is outside the first compatibility release:
 - Windows support
 - x86_64 support
 - OpenCode JavaScript or TypeScript plugin ABI compatibility
-- Import of historical OpenCode or TrueCode state
+- Import of historical OpenCode or WhyCode state
 - Reimplementation of official clients
 - Automatic tracking of later OpenCode releases
 - Remote plugin registries and automatic plugin updates

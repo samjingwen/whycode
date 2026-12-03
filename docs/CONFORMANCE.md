@@ -2,15 +2,15 @@
 
 ## Objective
 
-The conformance system determines whether TrueCode matches the frozen OpenCode server and runtime behavior.
-It launches the official reference and TrueCode separately, drives the same scenario into each, captures externally visible results, canonicalizes only proven nondeterminism, and reports semantic differences.
+The conformance system determines whether WhyCode matches the frozen OpenCode server and runtime behavior.
+It launches the official reference and WhyCode separately, drives the same scenario into each, captures externally visible results, canonicalizes only proven nondeterminism, and reports semantic differences.
 
 The harness must exist before broad runtime implementation so behavior is discovered and locked before code is shaped around assumptions.
 
 ## Reference and candidate
 
 The reference is an official OpenCode `v2.2.7` artifact whose digest appears in the [provenance record](../provenance/README.md).
-The candidate is an exact locally built TrueCode commit.
+The candidate is an exact locally built WhyCode commit.
 
 Each process runs with:
 
@@ -18,7 +18,7 @@ Each process runs with:
 - Unique config, data, and cache roots
 - A unique temporary repository fixture
 - Unique sockets, ports, and process namespaces where available
-- No access to previous OpenCode or TrueCode runtime state
+- No access to previous OpenCode or WhyCode runtime state
 - No access to normal provider credentials
 - A controlled environment variable allowlist
 
@@ -192,7 +192,7 @@ Cross-compilation proves only that an artifact builds and does not replace nativ
 Differences are classified as:
 
 - `match`: no meaningful difference after approved canonicalization
-- `candidate defect`: TrueCode differs from established reference behavior
+- `candidate defect`: WhyCode differs from established reference behavior
 - `reference defect`: the official release behaves inconsistently or unsafely and the behavior needs an explicit compatibility decision
 - `contract ambiguity`: available evidence does not establish one expected behavior
 - `approved deviation`: the difference is documented and explicitly accepted
