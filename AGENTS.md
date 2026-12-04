@@ -112,4 +112,5 @@ These instructions apply to the repository root and every directory below it.
 ## Delivery
 
 Follow `.opencode/instructions/change-delivery.md` for Worktrunk isolation, exact-head local verification, Hardlook review, pull requests, protected merge, and safe primary-checkout synchronization.
+Before syncing or archiving an OpenSpec change, follow the two-stage delivery sequence in `openspec/README.md` and the archive guidance in `openspec/config.yaml`.
 Do not bypass protected `master`, invent hosted checks, or claim verification that was not actually run.

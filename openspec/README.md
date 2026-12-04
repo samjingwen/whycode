@@ -3,6 +3,18 @@
 OpenSpec is the authoritative requirements system for WhyCode.
 The repository uses the `spec-driven` schema configured in [`config.yaml`](config.yaml).
 
+## Agent setup
+
+Install the OpenSpec skills once per machine using the default `core` profile:
+
+```sh
+openspec config profile core
+openspec init --scope global --tools opencode
+```
+
+Run the setup from the repository root with an OpenSpec CLI installed.
+The skills are shared across projects, while WhyCode's requirements and delivery guidance live in this repository.
+
 ## Authority model
 
 - [`specs/`](specs/) contains current normative product and engineering requirements accepted on protected `master`.
@@ -55,6 +67,7 @@ Archive uses a two-stage delivery sequence:
 4. Treat the updated main specifications and archived change as accepted only after the follow-up merge completes.
 
 An incomplete, unreviewed, unmerged, partially synced, or superseded change must remain active.
+Once every applicable delta is synced and verified, run `openspec archive <change-name> --yes --skip-specs --json` in the follow-up worktree and verify the reported archive path.
 
 ### Retiring a capability
 
